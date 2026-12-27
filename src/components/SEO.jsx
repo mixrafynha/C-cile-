@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { cityPages, faqGroups } from "../data.js";
 
-const pages = {
+export const pages = {
   "/": {
     title: "Entreprise de nettoyage à Lunel | Cécile Nettoyage",
     description: "Nettoyage de maisons, bureaux et locations saisonnières à Lunel, Vendargues, Mauguio et alentours. Demandez votre devis de nettoyage.",
@@ -36,6 +36,16 @@ const pages = {
   "/cookies": { title: "Politique cookies | Cécile Nettoyage", description: "Informations sur les cookies et le stockage local utilisés par Cécile Nettoyage.", noindex: true },
 };
 
+export function getSeoData(pathname) {
+  const citySlug = pathname.startsWith("/nettoyage/") ? pathname.split("/").filter(Boolean)[1] : null;
+  const city = cityPages.find((item) => item.slug === citySlug);
+  const page = city ? {
+    title: `Entreprise de nettoyage à ${city.name} | Cécile Nettoyage`,
+    description: city.seoDescription,
+  } : pages[pathname];
+  return { city, data: page || { title: "Page introuvable | Cécile Nettoyage", description: "La page demandée est introuvable.", noindex: true } };
+}
+
 function upsertMeta(selector, attrs) {
   let el = document.head.querySelector(selector);
   if (!el) {
@@ -57,12 +67,7 @@ function upsertLink(rel, href) {
 
 export default function SEO() {
   const { pathname } = useLocation();
-  const citySlug = pathname.startsWith("/nettoyage/") ? pathname.split("/").filter(Boolean)[1] : null;
-  const city = cityPages.find((item) => item.slug === citySlug);
-  const page = city ? {
-    title: `Entreprise de nettoyage à ${city.name} | Cécile Nettoyage`,
-    description: city.seoDescription,
-  } : pages[pathname];
+  const { city, data: page } = getSeoData(pathname);
 
   useEffect(() => {
     const data = page || {

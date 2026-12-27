@@ -1,4 +1,6 @@
-import { mkdir, writeFile, readFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile, rm } from "node:fs/promises";
+import { resolve, dirname } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const raw = process.env.SITE_URL?.trim() || "https://www.cecileclean.com";
 const base = raw.replace(/\/$/, "");
@@ -7,6 +9,42 @@ const routes = [
   ["/", "weekly", "1.0"], ["/services", "monthly", "0.9"], ["/formules", "monthly", "0.8"], ["/catalogue", "monthly", "0.8"], ["/secteurs", "monthly", "0.9"], ["/faq", "monthly", "0.8"], ["/contact", "monthly", "0.8"],
   ["/nettoyage/lunel", "monthly", "0.9"], ["/nettoyage/vendargues", "monthly", "0.9"], ["/nettoyage/mauguio", "monthly", "0.9"], ["/nettoyage/baillargues", "monthly", "0.9"], ["/nettoyage/castelnau-le-lez", "monthly", "0.9"], ["/nettoyage/lattes", "monthly", "0.9"], ["/nettoyage/la-grande-motte", "monthly", "0.9"], ["/nettoyage/montpellier", "monthly", "0.9"]
 ];
+const seo = {
+  "/": ["Entreprise de nettoyage à Lunel | Cécile Nettoyage", "Nettoyage de maisons, bureaux et locations saisonnières à Lunel, Vendargues, Mauguio et alentours. Demandez votre devis de nettoyage."],
+  "/services": ["Services de nettoyage à Lunel | Cécile Nettoyage", "Ménage à domicile, bureaux, Airbnb, vitres et remise en état à Lunel, Vendargues, Mauguio et communes proches."],
+  "/formules": ["Formules de ménage à Lunel | Cécile Nettoyage", "Découvrez les formules de nettoyage pour maison, bureau ou location saisonnière à Lunel, Vendargues, Mauguio et alentours."],
+  "/catalogue": ["Prestations de nettoyage à Lunel | Cécile Nettoyage", "Nettoyage complet de maison, bureaux, locations Airbnb, vitres, déménagement et remise en état autour de Lunel."],
+  "/secteurs": ["Zones d’intervention nettoyage | Cécile Nettoyage", "Cécile Nettoyage intervient à Lunel, Vendargues, Mauguio, Baillargues, Castelnau-le-Lez, Lattes, Montpellier et alentours."],
+  "/faq": ["FAQ nettoyage | Cécile Nettoyage", "Questions fréquentes sur le ménage, les bureaux, Airbnb, devis et zones d’intervention de Cécile Nettoyage autour de Lunel."],
+  "/contact": ["Devis nettoyage à Lunel | Cécile Nettoyage", "Demandez un devis pour le nettoyage de votre maison, bureau, Airbnb ou une remise en état à Lunel, Vendargues ou Mauguio."],
+};
+const cityNames = { lunel: "Lunel", vendargues: "Vendargues", mauguio: "Mauguio", baillargues: "Baillargues", "castelnau-le-lez": "Castelnau-le-Lez", lattes: "Lattes", "la-grande-motte": "La Grande-Motte", montpellier: "Montpellier" };
+for (const [route] of routes) if (!seo[route] && route.startsWith("/nettoyage/")) { const name = cityNames[route.split("/").pop()]; seo[route] = [`Entreprise de nettoyage à ${name} | Cécile Nettoyage`, `Entreprise de nettoyage à ${name} pour particuliers et professionnels. Demandez un devis personnalisé.`]; }
+
+const ssr = await import(pathToFileURL(resolve(".prerender/entry-server.js")).href);
+const shell = await readFile("dist/index.html", "utf8");
+const assetTags = shell.match(/<link[^>]+(?:stylesheet|icon)[^>]*>/g)?.join("\n") || "";
+const scriptTags = shell.match(/<script[^>]+src=[^>]+><\/script>/g)?.join("\n") || "";
+const jsonLd = (route) => {
+  const [name] = seo[route] || [];
+  const city = route.startsWith("/nettoyage/") ? name.replace(/^Entreprise de nettoyage à | \|.*$/g, "") : null;
+  const graph = [{ "@type": "WebPage", name, url: `${base}${route}`, inLanguage: "fr-FR" }, { "@type": "WebSite", name: "Cécile Nettoyage", url: `${base}/`, inLanguage: "fr-FR" }, { "@type": "LocalBusiness", "@id": `${base}/#business`, name: "Cécile Nettoyage", url: `${base}/`, description: "Services de nettoyage pour particuliers, professionnels et locations saisonnières à Lunel, Vendargues, Mauguio et alentours.", address: { "@type": "PostalAddress", addressLocality: "Lunel", postalCode: "34400", addressCountry: "FR" }, areaServed: ["Lunel", "Vendargues", "Mauguio", "Baillargues", "Castelnau-le-Lez", "Lattes", "La Grande-Motte", "Montpellier"].map((n) => ({ "@type": "City", name: n })) }];
+  if (city) { graph.push({ "@type": "Service", name: `Entreprise de nettoyage à ${city}`, serviceType: "Nettoyage", provider: { "@id": `${base}/#business` }, areaServed: { "@type": "City", name: city }, url: `${base}${route}` }); graph.push({ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${base}/` }, { "@type": "ListItem", position: 2, name: "Zones d’intervention", item: `${base}/secteurs` }, { "@type": "ListItem", position: 3, name: `Nettoyage à ${city}`, item: `${base}${route}` }] }); }
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+};
+const documentFor = (route, body) => {
+  const [title, description] = seo[route] || ["Page introuvable | Cécile Nettoyage", "La page demandée est introuvable."];
+  const canonical = `${base}${route === "/" ? "/" : route}`;
+  const head = `<meta name="description" content="${description}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Cécile Nettoyage"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${base}/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${base}/og-image.png"><script type="application/ld+json">${jsonLd(route)}</script>`;
+  return `<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${title}</title>${head}${assetTags}</head><body><div id="root">${body}</div>${scriptTags}</body></html>`;
+};
+for (const [route] of routes) {
+  const body = ssr.render(route);
+  const out = route === "/" ? "dist/index.html" : `dist${route}/index.html`;
+  await mkdir(dirname(out), { recursive: true });
+  await writeFile(out, documentFor(route, body));
+}
+await rm(".prerender", { recursive: true, force: true });
 const today = new Date().toISOString().slice(0, 10);
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map(([route, changefreq, priority]) => `  <url><loc>${base}${route}</loc><lastmod>${today}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`).join("\n")}\n</urlset>\n`;
 await mkdir("dist", { recursive: true });
