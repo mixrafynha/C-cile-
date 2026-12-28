@@ -25,8 +25,8 @@ export default function Home() {
           </>
         }
         text="Maison, bureaux et locations à Lunel 34400, Vendargues et Mauguio. Devis clair, réponse rapide."
-        image={images.homeHero}
-        mobileImage={images.homeHero}
+        image={images.heroHome1440}
+        responsiveSources={[[images.heroHome480, "(max-width: 480px)"], [images.heroHome768, "(max-width: 820px)"], [images.heroHome1440, "(max-width: 1440px)"]]}
         imageAlt="Salon lumineux avec produits de nettoyage"
       >
         <div className="hero-actions">
@@ -38,7 +38,6 @@ export default function Home() {
       <section className="stats-band reviews-band reveal" aria-label="Avis clients">
         <div className="reviews-intro">
           <h2>Ils nous font confiance.</h2>
-          <p>Avis clients prêts pour votre fiche Google.</p>
         </div>
         <div className="reviews-carousel">
           <article>
@@ -118,7 +117,6 @@ export default function Home() {
 
       <section className="section home-hub">
         <div className="section-heading reveal">
-          <p className="eyebrow">Explorer</p>
           <h2>Un parcours clair, page par page.</h2>
           <p>Comme une boutique de services: le client choisit une prestation, compare les formules, vérifie la zone puis demande son devis.</p>
         </div>

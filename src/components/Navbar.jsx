@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
-import logo from "../assets/cecile-logo.webp";
+import logo from "../assets/optimized/logo-320.webp";
 
 const links = [
   ["/services", "Services"],

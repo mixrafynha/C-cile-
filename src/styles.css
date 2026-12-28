@@ -1724,7 +1724,7 @@ a {
   .site-header {
     top: 0;
     width: 100%;
-    padding: 6px 10px;
+    padding: 5px 10px;
     background: transparent;
     box-shadow: none;
   }
@@ -1740,7 +1740,7 @@ a {
 
   .brand-logo {
     width: 112px;
-    height: 46px;
+    height: 37px;
   }
 
   .brand-mark {
@@ -2389,7 +2389,7 @@ a {
 
   .brand-logo {
     width: 112px;
-    height: 46px;
+    height: 37px;
   }
 
   .mobile-menu-button {

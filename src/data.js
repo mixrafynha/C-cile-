@@ -1,26 +1,32 @@
-import heroDesktop from "./assets/hero-cleaning-montpellier.webp";
-import heroMobile from "./assets/hero-cleaning-montpellier-mobile.webp";
-import homeHero from "./assets/hero-limpeza.webp";
-import officeImage from "./assets/office-cleaning.webp";
-import ecoImage from "./assets/eco-cleaning-detail.webp";
-import airbnbImage from "./assets/airbnb-cleaning.webp";
+import heroHome480 from "./assets/optimized/hero-home-480.webp";
+import heroHome768 from "./assets/optimized/hero-home-768.webp";
+import heroHome1440 from "./assets/optimized/hero-home-1440.webp";
+import heroPage640 from "./assets/optimized/hero-page-640.webp";
+import heroPage1024 from "./assets/optimized/hero-page-1024.webp";
+import heroPage1440 from "./assets/optimized/hero-page-1440.webp";
+import heroPageMobile768 from "./assets/optimized/hero-page-mobile-768.webp";
+import ecoOptimized from "./assets/optimized/eco-cleaning-detail-640.webp";
+import officeOptimized from "./assets/optimized/office-cleaning-480.webp";
+import airbnbOptimized from "./assets/optimized/airbnb-cleaning-480.webp";
 
 export const images = {
-  heroDesktop,
-  heroMobile,
-  homeHero,
-  officeImage,
-  ecoImage,
-  airbnbImage
+  heroDesktop: heroPage1440,
+  heroMobile: heroPageMobile768,
+  homeHero: heroHome1440,
+  officeImage: officeOptimized,
+  ecoImage: ecoOptimized,
+  airbnbImage: airbnbOptimized
+  ,heroHome480, heroHome768, heroHome1440, heroPage640, heroPage1024, heroPage1440,
+  ecoOptimized, officeOptimized, airbnbOptimized
 };
 
 export const services = [
-  ["01", "Ménage à domicile", "Entretien régulier, cuisine, salle de bain, sols, poussières, surfaces et détails visibles.", "Hebdomadaire ou ponctuel", ecoImage],
-  ["02", "Bureaux & commerces", "Accueil, postes de travail, sanitaires, sols, vitrines intérieures et zones de passage.", "Avant ouverture ou après fermeture", officeImage],
-  ["03", "Locations Airbnb", "Remise au propre entre deux voyageurs, linge, cuisine, salle de bain et contrôle final.", "Check-list entre séjours", airbnbImage],
-  ["04", "Remise en état", "Déménagement, après travaux légers, logement fermé longtemps ou grand nettoyage saisonnier.", "Intervention intensive", heroDesktop],
-  ["05", "Vitres & traces", "Surfaces vitrées accessibles, miroirs, traces de doigts, finitions brillantes.", "Finition premium", heroDesktop],
-  ["06", "Cuisine & sanitaires", "Zones sensibles, robinetterie, plaques, évier, douche, WC et surfaces de contact.", "Hygiène renforcée", ecoImage]
+  ["01", "Ménage à domicile", "Entretien régulier, cuisine, salle de bain, sols, poussières, surfaces et détails visibles.", "Hebdomadaire ou ponctuel", ecoOptimized],
+  ["02", "Bureaux & commerces", "Accueil, postes de travail, sanitaires, sols, vitrines intérieures et zones de passage.", "Avant ouverture ou après fermeture", officeOptimized],
+  ["03", "Locations Airbnb", "Remise au propre entre deux voyageurs, linge, cuisine, salle de bain et contrôle final.", "Check-list entre séjours", airbnbOptimized],
+  ["04", "Remise en état", "Déménagement, après travaux légers, logement fermé longtemps ou grand nettoyage saisonnier.", "Intervention intensive", heroPage1440],
+  ["05", "Vitres & traces", "Surfaces vitrées accessibles, miroirs, traces de doigts, finitions brillantes.", "Finition premium", heroPage1440],
+  ["06", "Cuisine & sanitaires", "Zones sensibles, robinetterie, plaques, évier, douche, WC et surfaces de contact.", "Hygiène renforcée", ecoOptimized]
 ];
 
 export const packages = [

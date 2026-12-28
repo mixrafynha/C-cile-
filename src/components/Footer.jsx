@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import logo from "../assets/cecile-logo.webp";
+import logo from "../assets/optimized/logo-320.webp";
 
 const footerLinks = [
   ["/services", "Services"],
@@ -21,8 +21,6 @@ export default function Footer() {
               <small>Lunel 34400 · Vendargues · Mauguio</small>
             </span>
           </Link>
-          <h2>Un intérieur impeccable, sans stress.</h2>
-          <p>Des prestations de nettoyage claires, soignées et adaptées à votre quotidien.</p>
         </div>
 
         <nav className="footer-nav" aria-label="Navigation secondaire">

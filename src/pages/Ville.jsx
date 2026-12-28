@@ -14,7 +14,7 @@ export default function Ville() {
   const city = cityPages.find((item) => item.slug === slug);
   if (!city) return <Navigate to="/secteurs" replace />;
   const seo = citySeo[city.slug];
-  const cityImage = { eco: images.ecoImage, office: images.officeImage, airbnb: images.airbnbImage, hero: images.heroDesktop }[city.image] || images.heroDesktop;
+  const cityImage = { eco: images.ecoOptimized, office: images.officeOptimized, airbnb: images.airbnbOptimized, hero: images.heroPage1440 }[city.image] || images.heroPage1440;
   const localFaqs = [
     [`Quels services de nettoyage proposez-vous à ${city.name} ?`, `À ${city.name}, vous pouvez demander du ménage à domicile, du nettoyage de bureaux ou commerces, une remise au propre de location saisonnière ou un grand nettoyage, selon les disponibilités.`],
     [`Peut-on réserver un nettoyage ponctuel à ${city.name} ?`, "Oui. Une intervention ponctuelle peut être organisée pour un besoin précis, une remise en état ou un grand nettoyage. Vous pouvez aussi demander un entretien régulier."],
@@ -25,7 +25,7 @@ export default function Ville() {
 
   return (
     <main>
-      <Hero page eyebrow={`Cécile Nettoyage • ${city.name}`} title={seo.h1} text={seo.lead} image={cityImage} />
+      <Hero page eyebrow={`Cécile Nettoyage • ${city.name}`} title={seo.h1} text={seo.lead} image={cityImage} responsiveSources={[[images.heroPage640, "(max-width: 640px)"], [images.heroPage1024, "(max-width: 1100px)"], [images.heroPage1440, "(max-width: 1600px)"]]} />
       <section className="section city-intro city-layout">
         <div className="city-story reveal">
           <p className="eyebrow">{seo.focus}</p>
