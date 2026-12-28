@@ -31,15 +31,19 @@ export const pages = {
     title: "Devis nettoyage à Lunel | Cécile Nettoyage",
     description: "Demandez un devis pour le nettoyage de votre maison, bureau, Airbnb ou une remise en état à Lunel, Vendargues ou Mauguio.",
   },
+  "/nettoyage-bureaux": { title: "Nettoyage de bureaux | Cécile Nettoyage", description: "Nettoyage et entretien de bureaux, espaces communs et locaux professionnels autour de Lunel et Montpellier. Demandez un devis." },
+  "/menage-domicile": { title: "Ménage à domicile | Cécile Nettoyage", description: "Ménage à domicile régulier ou ponctuel pour maisons et appartements autour de Lunel et Montpellier. Demandez un devis adapté." },
+  "/nettoyage-airbnb": { title: "Nettoyage Airbnb et locations saisonnières | Cécile Nettoyage", description: "Nettoyage de locations saisonnières entre deux séjours autour de Lunel, Montpellier et La Grande-Motte. Demandez un devis." },
   "/mentions-legales": { title: "Mentions légales | Cécile Nettoyage", description: "Mentions légales du site Cécile Nettoyage.", noindex: true },
   "/politique-confidentialite": { title: "Politique de confidentialité | Cécile Nettoyage", description: "Politique de confidentialité du site Cécile Nettoyage.", noindex: true },
   "/cookies": { title: "Politique cookies | Cécile Nettoyage", description: "Informations sur les cookies et le stockage local utilisés par Cécile Nettoyage.", noindex: true },
 };
 
 export function getSeoData(pathname) {
-  const citySlug = pathname.startsWith("/nettoyage/") ? pathname.split("/").filter(Boolean)[1] : null;
+  const normalizedPathname = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
+  const citySlug = normalizedPathname.startsWith("/nettoyage/") ? normalizedPathname.split("/").filter(Boolean)[1] : null;
   const city = cityPages.find((item) => item.slug === citySlug);
-  const page = city ? citySeo[city.slug] : pages[pathname];
+  const page = city ? citySeo[city.slug] : pages[normalizedPathname];
   return { city, data: page || { title: "Page introuvable | Cécile Nettoyage", description: "La page demandée est introuvable.", noindex: true } };
 }
 
@@ -64,7 +68,8 @@ function upsertLink(rel, href) {
 
 export default function SEO() {
   const { pathname } = useLocation();
-  const { city, data: page } = getSeoData(pathname);
+  const normalizedPathname = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
+  const { city, data: page } = getSeoData(normalizedPathname);
 
   useEffect(() => {
     const data = page || {
@@ -72,7 +77,7 @@ export default function SEO() {
       description: "La page demandée est introuvable.",
       noindex: true,
     };
-    const canonical = `${window.location.origin}${pathname === "/" ? "/" : pathname.replace(/\/$/, "")}`;
+    const canonical = `${window.location.origin}${normalizedPathname}`;
     const ogImage = `${window.location.origin}/og-image.png`;
     const robots = data.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
@@ -123,7 +128,7 @@ export default function SEO() {
         },
       },
     ];
-    if (pathname === "/faq") {
+    if (normalizedPathname === "/faq") {
       schemaData.push({
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -159,7 +164,7 @@ export default function SEO() {
       document.head.appendChild(schema);
     }
     schema.textContent = JSON.stringify(schemaData);
-  }, [page, pathname, city]);
+  }, [page, normalizedPathname, city]);
 
   return null;
 }

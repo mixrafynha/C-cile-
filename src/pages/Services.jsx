@@ -18,6 +18,7 @@ export default function Services() {
         ))}
       </section>
       <section className="section"><div className="section-heading"><p className="eyebrow">Choisir une prestation</p><h2>Un contenu défini selon votre lieu et vos priorités.</h2><p>Chaque demande est étudiée selon le type d’espace, la surface, la fréquence souhaitée et les tâches prioritaires. Demandez un devis pour préciser votre besoin.</p></div></section>
+      <section className="section"><div className="section-heading"><p className="eyebrow">Nos prestations détaillées</p><h2>Un service adapté à votre besoin</h2><p><a href="/nettoyage-bureaux">Nettoyage de bureaux</a>, <a href="/menage-domicile">ménage à domicile</a> ou <a href="/nettoyage-airbnb">nettoyage de locations saisonnières</a> : consultez la page correspondant à votre demande.</p></div></section>
     </main>
   );
 }

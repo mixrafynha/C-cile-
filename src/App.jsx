@@ -14,6 +14,7 @@ import Legal from "./pages/Legal.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import FAQ from "./pages/FAQ.jsx";
 import Ville from "./pages/Ville.jsx";
+import Commercial from "./pages/Commercial.jsx";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -69,6 +70,9 @@ export default function App() {
         <Route path="/secteurs" element={<Secteurs />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/faq" element={<FAQ />} />
+        <Route path="/nettoyage-bureaux" element={<Commercial path="/nettoyage-bureaux" />} />
+        <Route path="/menage-domicile" element={<Commercial path="/menage-domicile" />} />
+        <Route path="/nettoyage-airbnb" element={<Commercial path="/nettoyage-airbnb" />} />
         <Route path="/nettoyage/:slug" element={<Ville />} />
         <Route path="/mentions-legales" element={<Legal type="mentions" />} />
         <Route path="/politique-confidentialite" element={<Legal type="privacy" />} />
