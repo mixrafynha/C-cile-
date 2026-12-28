@@ -34,6 +34,8 @@ export const pages = {
   "/nettoyage-bureaux": { title: "Nettoyage de bureaux | Cécile Nettoyage", description: "Nettoyage et entretien de bureaux, espaces communs et locaux professionnels autour de Lunel et Montpellier. Demandez un devis." },
   "/menage-domicile": { title: "Ménage à domicile | Cécile Nettoyage", description: "Ménage à domicile régulier ou ponctuel pour maisons et appartements autour de Lunel et Montpellier. Demandez un devis adapté." },
   "/nettoyage-airbnb": { title: "Nettoyage Airbnb et locations saisonnières | Cécile Nettoyage", description: "Nettoyage de locations saisonnières entre deux séjours autour de Lunel, Montpellier et La Grande-Motte. Demandez un devis." },
+  "/tarifs-nettoyage": { title: "Tarifs de nettoyage et devis | Cécile Nettoyage", description: "Comprendre le tarif d’un ménage, de bureaux ou d’une location saisonnière et demander un devis adapté autour de Lunel et Montpellier." },
+  "/nettoyage-commerces": { title: "Nettoyage de commerces et boutiques | Cécile Nettoyage", description: "Nettoyage de boutiques, magasins et locaux commerciaux autour de Lunel et Montpellier. Entretien régulier ou ponctuel sur devis." },
   "/mentions-legales": { title: "Mentions légales | Cécile Nettoyage", description: "Mentions légales du site Cécile Nettoyage.", noindex: true },
   "/politique-confidentialite": { title: "Politique de confidentialité | Cécile Nettoyage", description: "Politique de confidentialité du site Cécile Nettoyage.", noindex: true },
   "/cookies": { title: "Politique cookies | Cécile Nettoyage", description: "Informations sur les cookies et le stockage local utilisés par Cécile Nettoyage.", noindex: true },

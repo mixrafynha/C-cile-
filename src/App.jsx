@@ -73,6 +73,8 @@ export default function App() {
         <Route path="/nettoyage-bureaux" element={<Commercial path="/nettoyage-bureaux" />} />
         <Route path="/menage-domicile" element={<Commercial path="/menage-domicile" />} />
         <Route path="/nettoyage-airbnb" element={<Commercial path="/nettoyage-airbnb" />} />
+        <Route path="/tarifs-nettoyage" element={<Commercial path="/tarifs-nettoyage" />} />
+        <Route path="/nettoyage-commerces" element={<Commercial path="/nettoyage-commerces" />} />
         <Route path="/nettoyage/:slug" element={<Ville />} />
         <Route path="/mentions-legales" element={<Legal type="mentions" />} />
         <Route path="/politique-confidentialite" element={<Legal type="privacy" />} />
