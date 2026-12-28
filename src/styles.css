@@ -60,7 +60,7 @@ a {
   border-bottom: 0;
   border-radius: 0;
   border-bottom: 1px solid transparent;
-  background: transparent;
+  background: #eef8f5;
   box-shadow: 0 6px 20px rgba(37, 222, 201, 0.08);
   box-shadow: none;
   backdrop-filter: none;
@@ -75,7 +75,7 @@ a {
 .site-header.scrolled {
   padding-top: 5px;
   padding-bottom: 5px;
-  background: transparent;
+  background: #eef8f5;
   box-shadow: 0 6px 20px rgba(37, 222, 201, 0.08);
   box-shadow: none;
   backdrop-filter: none;
@@ -248,7 +248,7 @@ a {
   }
 
   .main-nav a:hover {
-    background: transparent;
+    background: #eef8f5;
   }
 
   .main-nav a:not(:last-child)::after {
