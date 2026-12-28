@@ -8,8 +8,8 @@ export default function Services() {
       <Hero
         page
         eyebrow="Services"
-        title="Services de nettoyage locaux."
-        text="Maison, bureaux et locations à Lunel, Vendargues, Mauguio et alentours."
+        title="Nos services de nettoyage pour maisons, bureaux et locations."
+        text="Ménage à domicile, bureaux, commerces, locations saisonnières et remise en état autour de Lunel."
         image={images.officeImage}
       />
       <section className="section service-grid service-grid-large">
@@ -17,6 +17,7 @@ export default function Services() {
           <ServiceCard key={number} number={number} title={title} text={text} detail={detail} image={image} />
         ))}
       </section>
+      <section className="section"><div className="section-heading"><p className="eyebrow">Choisir une prestation</p><h2>Un contenu défini selon votre lieu et vos priorités.</h2><p>Chaque demande est étudiée selon le type d’espace, la surface, la fréquence souhaitée et les tâches prioritaires. Demandez un devis pour préciser votre besoin.</p></div></section>
     </main>
   );
 }

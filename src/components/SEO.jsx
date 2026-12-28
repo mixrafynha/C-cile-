@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { cityPages, faqGroups } from "../data.js";
+import { cityPages, citySeo, faqGroups } from "../data.js";
 
 export const pages = {
   "/": {
@@ -8,24 +8,24 @@ export const pages = {
     description: "Nettoyage de maisons, bureaux et locations saisonnières à Lunel, Vendargues, Mauguio et alentours. Demandez votre devis de nettoyage.",
   },
   "/services": {
-    title: "Services de nettoyage à Lunel | Cécile Nettoyage",
-    description: "Ménage à domicile, bureaux, Airbnb, vitres et remise en état à Lunel, Vendargues, Mauguio et communes proches.",
+    title: "Nos services de nettoyage | Maisons, bureaux et locations",
+    description: "Ménage à domicile, bureaux, commerces, locations saisonnières et remise en état autour de Lunel. Demandez votre devis.",
   },
   "/formules": {
-    title: "Formules de ménage à Lunel | Cécile Nettoyage",
-    description: "Découvrez les formules de nettoyage pour maison, bureau ou location saisonnière à Lunel, Vendargues, Mauguio et alentours.",
+    title: "Formules de nettoyage selon votre besoin | Cécile Nettoyage",
+    description: "Découvrez les formules de nettoyage pour maison, bureau ou location autour de Lunel. Une prestation adaptée à votre espace.",
   },
   "/catalogue": {
-    title: "Prestations de nettoyage à Lunel | Cécile Nettoyage",
-    description: "Nettoyage complet de maison, bureaux, locations Airbnb, vitres, déménagement et remise en état autour de Lunel.",
+    title: "Catalogue des prestations de nettoyage | Cécile Nettoyage",
+    description: "Catalogue des prestations pour maisons, bureaux, commerces, locations saisonnières, vitres et remise en état autour de Lunel.",
   },
   "/secteurs": {
-    title: "Zones d’intervention nettoyage | Cécile Nettoyage",
+    title: "Zones d’intervention autour de Lunel | Cécile Nettoyage",
     description: "Cécile Nettoyage intervient à Lunel, Vendargues, Mauguio, Baillargues, Castelnau-le-Lez, Lattes, Montpellier et alentours.",
   },
   "/faq": {
-    title: "FAQ nettoyage | Cécile Nettoyage",
-    description: "Questions fréquentes sur le ménage, les bureaux, Airbnb, devis et zones d’intervention de Cécile Nettoyage autour de Lunel.",
+    title: "FAQ devis et prestations de nettoyage | Cécile Nettoyage",
+    description: "Questions fréquentes sur le ménage, les bureaux, les locations, les devis et les zones d’intervention autour de Lunel.",
   },
   "/contact": {
     title: "Devis nettoyage à Lunel | Cécile Nettoyage",
@@ -39,10 +39,7 @@ export const pages = {
 export function getSeoData(pathname) {
   const citySlug = pathname.startsWith("/nettoyage/") ? pathname.split("/").filter(Boolean)[1] : null;
   const city = cityPages.find((item) => item.slug === citySlug);
-  const page = city ? {
-    title: `Entreprise de nettoyage à ${city.name} | Cécile Nettoyage`,
-    description: city.seoDescription,
-  } : pages[pathname];
+  const page = city ? citySeo[city.slug] : pages[pathname];
   return { city, data: page || { title: "Page introuvable | Cécile Nettoyage", description: "La page demandée est introuvable.", noindex: true } };
 }
 
@@ -118,7 +115,7 @@ export default function SEO() {
         url: `${window.location.origin}/`,
         description: "Services de nettoyage pour particuliers, professionnels et locations saisonnières à Lunel, Vendargues, Mauguio et alentours.",
         address: { "@type": "PostalAddress", addressLocality: "Lunel", postalCode: "34400", addressCountry: "FR" },
-        areaServed: ["Lunel", "Vendargues", "Mauguio", "Baillargues", "Castelnau-le-Lez", "Lattes", "Montpellier"].map((name) => ({ "@type": "City", name })),
+        areaServed: ["Lunel", "Vendargues", "Mauguio", "Baillargues", "Castelnau-le-Lez", "Lattes", "La Grande-Motte", "Montpellier"].map((name) => ({ "@type": "City", name })),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Services de nettoyage",

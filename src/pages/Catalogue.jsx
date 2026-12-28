@@ -7,7 +7,7 @@ export default function Catalogue() {
       <Hero
         page
         eyebrow="Catalogue"
-        title="Chaque nettoyage, clair."
+        title="Catalogue des prestations de nettoyage."
         text="Maison, bureaux, Airbnb et remise en état à Lunel, Vendargues et Mauguio."
         image={images.ecoImage}
       />
@@ -31,6 +31,7 @@ export default function Catalogue() {
           </article>
         </div>
       </section>
+      <section className="section"><div className="section-heading"><p className="eyebrow">Devis nettoyage</p><h2>Choisissez le type d’espace à remettre au propre.</h2><p>Maison, bureau, commerce ou location saisonnière : le contenu de l’intervention est défini avec vous avant le passage.</p></div></section>
     </main>
   );
 }

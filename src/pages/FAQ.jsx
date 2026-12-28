@@ -5,7 +5,7 @@ import { images, faqGroups } from "../data.js";
 export default function FAQ() {
   return (
     <main>
-      <Hero page eyebrow="Questions fréquentes" title="On vous répond, simplement." text="Prestations, organisation, devis et secteurs : l'essentiel avant votre intervention." image={images.ecoImage} />
+      <Hero page eyebrow="Questions fréquentes" title="Tout savoir avant votre devis de nettoyage." text="Prestations, organisation, devis et secteurs : les réponses utiles avant votre intervention." image={images.ecoImage} />
       <section className="section faq-section">
         <div className="faq-lead reveal">
           <div>
