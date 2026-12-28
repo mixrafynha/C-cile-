@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Hero from "../components/Hero.jsx";
+import BeforeAfterSlider from "../components/BeforeAfterSlider.jsx";
 import { images } from "../data.js";
 
 function GoogleIcon() {
@@ -18,16 +19,15 @@ export default function Home() {
     <main id="accueil">
       <Hero
         eyebrow=""
-        title="Nettoyage maison & bureaux à Lunel."
+        title={<>Nettoyage maison & bureaux à <span className="hero-accent">Lunel.</span></>}
         mobileTitle={
           <>
             Des intérieurs impeccables à <span>Lunel, Vendargues et Mauguio.</span>
           </>
         }
         text="Maison, bureaux et locations à Lunel 34400, Vendargues et Mauguio. Devis clair, réponse rapide."
-        image={images.heroHome1440}
-        responsiveSources={[[images.heroHome480, "(max-width: 480px)"], [images.heroHome768, "(max-width: 820px)"], [images.heroHome1440, "(max-width: 1440px)"]]}
-        imageAlt="Salon lumineux avec produits de nettoyage"
+        image={images.heroNettoyage}
+        comparison={<BeforeAfterSlider before={images.heroAvant} after={images.heroApres} />}
       >
         <div className="hero-actions">
           <Link className="button primary" to="/contact">Demander un devis</Link>

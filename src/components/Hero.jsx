@@ -1,4 +1,4 @@
-export default function Hero({ eyebrow, title, mobileTitle, text, image, mobileImage, responsiveSources, imageAlt = "Appartement lumineux et propre à Montpellier", children, page = false }) {
+export default function Hero({ eyebrow, title, mobileTitle, text, image, mobileImage, responsiveSources, comparison, imageAlt = "Appartement lumineux et propre à Montpellier", children, page = false }) {
   if (page) {
     return (
       <section className="page-hero">
@@ -13,12 +13,12 @@ export default function Hero({ eyebrow, title, mobileTitle, text, image, mobileI
   }
 
   return (
-    <section className="hero">
-      <picture className="hero-media">
+    <section className={`hero ${comparison ? "hero-with-comparison" : ""}`}>
+      {comparison || <picture className="hero-media">
         {mobileImage ? <source media="(max-width: 820px)" srcSet={mobileImage} /> : null}
         {responsiveSources?.length ? responsiveSources.map(([src, media]) => <source key={src} srcSet={src} media={media} />) : mobileImage ? <source media="(max-width: 820px)" srcSet={mobileImage} /> : null}
         <img src={image} alt={imageAlt} width="1600" height="900" fetchPriority="high" decoding="async" />
-      </picture>
+      </picture>}
       <div className="hero-overlay"></div>
       <div className="hero-content reveal">
         {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}

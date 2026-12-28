@@ -8,6 +8,9 @@ import heroPageMobile768 from "./assets/optimized/hero-page-mobile-768.webp";
 import ecoOptimized from "./assets/optimized/eco-cleaning-detail-640.webp";
 import officeOptimized from "./assets/optimized/office-cleaning-480.webp";
 import airbnbOptimized from "./assets/optimized/airbnb-cleaning-480.webp";
+import heroNettoyage from "./assets/hero-nettoyage.webp";
+import heroAvant from "./assets/hero-avant.webp";
+import heroApres from "./assets/hero-apres.webp";
 
 export const images = {
   heroDesktop: heroPage1440,
@@ -16,7 +19,7 @@ export const images = {
   officeImage: officeOptimized,
   ecoImage: ecoOptimized,
   airbnbImage: airbnbOptimized
-  ,heroHome480, heroHome768, heroHome1440, heroPage640, heroPage1024, heroPage1440,
+  ,heroNettoyage, heroAvant, heroApres, heroHome480, heroHome768, heroHome1440, heroPage640, heroPage1024, heroPage1440,
   ecoOptimized, officeOptimized, airbnbOptimized
 };
 
