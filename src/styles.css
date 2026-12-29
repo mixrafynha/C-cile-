@@ -67,11 +67,6 @@ a {
   transition: background 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease, transform 0.25s ease;
 }
 
-.site-header.hidden {
-  pointer-events: none;
-  transform: translateY(-110%);
-}
-
 .site-header.scrolled {
   padding-top: 5px;
   padding-bottom: 5px;
