@@ -60,7 +60,7 @@ a {
   border-bottom: 0;
   border-radius: 0;
   border-bottom: 1px solid transparent;
-  background: #eef8f5;
+  background: #e6f7f1;
   box-shadow: none;
   box-shadow: none;
   backdrop-filter: none;
@@ -70,7 +70,7 @@ a {
 .site-header.scrolled {
   padding-top: 5px;
   padding-bottom: 5px;
-  background: #eef8f5;
+  background: #e6f7f1;
   box-shadow: none;
   box-shadow: none;
   backdrop-filter: none;
@@ -78,12 +78,12 @@ a {
 
 .site-header.scrolled .brand-mark {
   background: var(--blue-dark);
-  color: white;
+  color: var(--blue-dark);
 }
 
 .site-header.scrolled .brand strong,
 .site-header.scrolled .main-nav a {
-  color: var(--ink);
+  color: var(--blue-dark);
 }
 
 .site-header.scrolled .brand small {
@@ -155,7 +155,7 @@ a {
   position: relative;
   padding: 8px 12px;
   border-radius: var(--radius-sm);
-  color: var(--ink);
+  color: white;
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.01em;
@@ -164,8 +164,8 @@ a {
 
 .main-nav a:hover,
 .main-nav a.active {
-  background: var(--mist);
-  color: var(--blue-dark);
+  background: transparent;
+  color: white;
 }
 
 .nav-icon {
@@ -227,6 +227,11 @@ a {
     letter-spacing: 0.02em;
   }
 
+  .main-nav a:not(:last-child),
+  .site-header.scrolled .main-nav a:not(:last-child) {
+    color: #000;
+  }
+
   .site-header.scrolled .main-nav a {
     padding-top: 7px;
     padding-bottom: 7px;
@@ -276,7 +281,7 @@ a {
     padding-right: 22px;
     padding-left: 22px;
     background: #159b78;
-    color: white;
+    color: var(--blue-dark);
   }
 
   .main-nav a:last-child {
@@ -428,7 +433,7 @@ a {
   align-items: center;
   gap: clamp(32px, 5vw, 86px);
   min-height: 680px;
-  padding: 108px clamp(28px, 5vw, 84px) 48px;
+  padding: 138px clamp(28px, 5vw, 84px) 48px;
   background: #eef8f5;
 }
 
@@ -610,22 +615,17 @@ a {
   color: #159b78;
 }
 
-.hero-accent::after {
-  position: absolute;
-  right: -2px;
-  bottom: -12px;
-  left: 4px;
-  height: 7px;
-  border-top: 5px solid #65bd21;
-  border-radius: 50%;
-  content: "";
-  transform: rotate(-4deg);
+.hero-title-line {
+  display: block;
+  white-space: nowrap;
 }
 
 .hero-with-comparison h1 {
   max-width: 680px;
-  font-size: clamp(54.6px, 4.83vw, 79.8px);
-  line-height: 0.98;
+  font-family: "Playfair Display", Fraunces, Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(52px, 5vw, 82px);
+  line-height: 1.16;
   text-shadow: none;
 }
 
@@ -702,6 +702,13 @@ a {
 
 #accueil .reviews-band { order: 2; }
 #accueil .home-hub { order: 3; }
+
+.home-hub .section-heading {
+  max-width: 860px;
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
 
 .button.ghost:hover {
   border-color: rgba(255, 255, 255, 0.94);
@@ -855,11 +862,11 @@ a {
 
 @media (min-width: 821px) {
   .reviews-band {
-    margin-top: 104px;
+    margin-top: 140px;
   }
 
   .reviews-intro h2 {
-    font-size: clamp(40px, 3.8vw, 56px);
+    font-size: clamp(48px, 4.5vw, 68px);
   }
 }
 
@@ -1189,7 +1196,7 @@ a {
   gap: 24px;
   align-items: center;
   justify-content: space-between;
-  margin-top: 22px;
+  margin-top: 26px;
   padding: 26px 30px;
   border: 1px solid rgba(10, 23, 31, 0.1);
   border-radius: var(--radius);
@@ -1197,6 +1204,91 @@ a {
     linear-gradient(135deg, rgba(37, 222, 201, 0.16), rgba(244, 195, 111, 0.18)),
     rgba(255, 255, 255, 0.78);
   box-shadow: var(--soft-shadow);
+}
+
+.hub-cta > img {
+  width: 150px;
+  height: 92px;
+  flex: 0 0 150px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.hub-cta {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 90px);
+  align-items: center;
+  margin-top: 80px;
+  padding: 38px 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.why-choose-image {
+  overflow: hidden;
+  min-height: 460px;
+  border-radius: 22px;
+}
+
+.why-choose-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  object-fit: cover;
+}
+
+.why-choose-copy > span {
+  display: block;
+  margin-bottom: 24px;
+  color: var(--title);
+  font-family: "Playfair Display", Fraunces, Georgia, serif;
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.why-choose-copy h3 {
+  max-width: 560px;
+  margin: 0 0 24px;
+  font-family: "Playfair Display", Fraunces, Georgia, serif;
+  font-weight: 800;
+  color: var(--title);
+  font-family: var(--display-font);
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: 1.02;
+}
+
+.why-choose-seo {
+  max-width: 620px;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.why-choose-list {
+  display: grid;
+  margin-bottom: 28px;
+}
+
+.why-choose-list span {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(10, 23, 31, 0.12);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.why-choose-list span::before {
+  margin-right: 12px;
+  color: #159b78;
+  content: "✓";
+  font-weight: 900;
 }
 
 .hub-cta span {
@@ -1217,8 +1309,25 @@ a {
 }
 
 @media (min-width: 821px) {
+  #accueil > section {
+    margin-bottom: 72px;
+  }
+
+  .hero-with-comparison .hero-actions {
+    margin-top: 57px;
+  }
+
+  .hero-with-comparison .hero-actions .button {
+    min-height: 68px;
+    padding-right: 42px;
+    padding-left: 42px;
+    font-size: 18px;
+  }
+
   .home-hub {
     width: 100%;
+    padding-top: 72px;
+    padding-bottom: 72px;
     padding-right: clamp(24px, 3vw, 56px);
     padding-left: clamp(24px, 3vw, 56px);
   }
@@ -2145,7 +2254,7 @@ a {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 58px 18px 64px;
+    padding: 78px 18px 64px;
   }
 
   .hero-with-comparison .hero-content {
@@ -2173,7 +2282,16 @@ a {
   .hero-with-comparison .hero-actions {
     order: 4;
     justify-content: center;
-    margin-top: 60px;
+    margin-top: 80px;
+  }
+
+  .hero-with-comparison .hero-actions .button {
+    box-shadow: none !important;
+    font-size: 18px;
+  }
+
+  .hero-with-comparison .hero-actions .button:nth-child(2) {
+    display: none;
   }
 
   .before-after-frame {
@@ -2204,12 +2322,12 @@ a {
     width: 100%;
     justify-content: center;
     padding: 3px 8px;
-    background: transparent;
+    background: #e6f7f1;
     box-shadow: none;
   }
 
   .site-header.scrolled {
-    background: transparent;
+    background: #e6f7f1;
     box-shadow: none;
     box-shadow: none;
     backdrop-filter: none;
@@ -2224,9 +2342,24 @@ a {
     height: 30px;
   }
 
-  .mobile-menu-button,
-  .mobile-dropdown {
-    display: none !important;
+  .site-header.hidden {
+    pointer-events: auto;
+    transform: none;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    background: #e6f7f1;
+  }
+
+  .site-header.hidden .brand-logo {
+    width: 82px;
+    height: 28px;
+  }
+
+  .site-header.hidden .mobile-menu-button {
+    display: flex;
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
   }
 
   .brand-mark {
@@ -2683,8 +2816,24 @@ a {
 
   .hub-cta {
     display: grid;
+    grid-template-columns: 1fr;
     gap: 18px;
     padding: 22px;
+  }
+
+  .why-choose-image,
+  .why-choose-image img {
+    min-height: 220px;
+  }
+
+  .why-choose-copy h3 {
+    font-size: 32px;
+  }
+
+
+  .hub-cta > img {
+    width: 100%;
+    height: 150px;
   }
 
   .hub-cta strong {

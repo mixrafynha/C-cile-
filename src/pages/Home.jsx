@@ -19,7 +19,7 @@ export default function Home() {
     <main id="accueil">
       <Hero
         eyebrow=""
-        title={<>Nettoyage maison & bureaux à <span className="hero-accent">Lunel.</span></>}
+        title={<><span className="hero-title-line">Nettoyage maison</span><span className="hero-title-line">&amp; bureaux à <span className="hero-accent">Lunel.</span></span></>}
         mobileTitle={
           <>
             Des intérieurs impeccables à <span>Lunel, Vendargues et Mauguio.</span>
@@ -142,11 +142,20 @@ export default function Home() {
           </Link>
         </div>
         <div className="hub-cta reveal">
-          <div>
-            <span>Projet ou nettoyage ponctuel</span>
-            <strong>Besoin d'un devis clair pour votre prochaine intervention ?</strong>
+          <div className="why-choose-image">
+            <img src={images.heroNettoyage} alt="Salon propre avec produits de nettoyage" width="1600" height="900" loading="lazy" decoding="async" />
           </div>
-          <Link className="button primary" to="/contact">Demander un devis</Link>
+          <div className="why-choose-copy">
+            <span>Pourquoi nous choisir ?</span>
+            <h3>Un nettoyage soigné, pensé pour votre quotidien.</h3>
+            <p className="why-choose-seo">Cécile Nettoyage accompagne les maisons, bureaux et locations saisonnières à Lunel, Vendargues et Mauguio avec une intervention claire et soignée.</p>
+            <div className="why-choose-list">
+              <span>Produits adaptés et finitions impeccables</span>
+              <span>Intervention fiable à Lunel et alentours</span>
+              <span>Devis clair, réponse rapide et sans surprise</span>
+            </div>
+            <Link className="button primary" to="/contact">Demander un devis</Link>
+          </div>
         </div>
       </section>
     </main>
