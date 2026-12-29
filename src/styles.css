@@ -61,7 +61,7 @@ a {
   border-radius: 0;
   border-bottom: 1px solid transparent;
   background: #eef8f5;
-  box-shadow: 0 6px 20px rgba(37, 222, 201, 0.08);
+  box-shadow: none;
   box-shadow: none;
   backdrop-filter: none;
   transition: background 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease, transform 0.25s ease;
@@ -71,7 +71,7 @@ a {
   padding-top: 5px;
   padding-bottom: 5px;
   background: #eef8f5;
-  box-shadow: 0 6px 20px rgba(37, 222, 201, 0.08);
+  box-shadow: none;
   box-shadow: none;
   backdrop-filter: none;
 }
@@ -94,6 +94,11 @@ a {
 .site-header.scrolled .main-nav a.active {
   background: var(--mist);
   color: var(--blue-dark);
+}
+
+.site-header.hidden {
+  pointer-events: none;
+  transform: translateY(-110%);
 }
 
 .brand {
@@ -2197,14 +2202,15 @@ a {
     display: flex;
     top: 0;
     width: 100%;
-    padding: 5px 10px;
+    justify-content: center;
+    padding: 3px 8px;
     background: transparent;
     box-shadow: none;
   }
 
   .site-header.scrolled {
     background: transparent;
-    box-shadow: 0 6px 20px rgba(37, 222, 201, 0.08);
+    box-shadow: none;
     box-shadow: none;
     backdrop-filter: none;
   }
@@ -2214,8 +2220,13 @@ a {
   }
 
   .brand-logo {
-    width: 120px;
-    height: 40px;
+    width: 88px;
+    height: 30px;
+  }
+
+  .mobile-menu-button,
+  .mobile-dropdown {
+    display: none !important;
   }
 
   .brand-mark {
